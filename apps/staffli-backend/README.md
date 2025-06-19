@@ -20,7 +20,8 @@ DATABASE_URL=<DB_URL>
 OPENAI_API_KEY=<OPENAI_API_KEY>
 STRIPE_SECRET_KEY=<STRIPE_KEY>
 STRIPE_SIGNING_SECRET=whsec_<THE_SECRTET_PART>
-# GCP
+
+# This can't be found in Google Cloud Console - find it in .env files or rotate!
 GCP_KEY_FILENAME=<GCP base64 encoded key>
 
 #trigger.dev personal secret key for dev
