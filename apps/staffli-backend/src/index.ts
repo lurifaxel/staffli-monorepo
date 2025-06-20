@@ -12,7 +12,7 @@ import stripeWebhook from "./routes/stripe-webhook"
 import payments from "./routes/payments"
 import contact_emails from "./routes/contact-emails"
 
-const MAIN_DOMAIN = "staffli.se"
+const MAIN_DOMAIN = "workers.dev"
 const isProduction = (env: Environment) => {
   return env.IS_PRODUCTION
 }
