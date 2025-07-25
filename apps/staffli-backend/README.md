@@ -7,6 +7,7 @@ This is the backend of staffli-web. It could also be used for other frontends in
 * [Zod](https://github.com/colinhacks/zod) for schema validation
 
 It's deployed to Cloudflare. Implementation is somewhat tied to Cloudflare. There are some limitations but also some benefits to this.
+
 One limitation is that environment variables are not global, you thus have to think through how to pass your environment variables to where they are used.
 
 ## How to run the app
