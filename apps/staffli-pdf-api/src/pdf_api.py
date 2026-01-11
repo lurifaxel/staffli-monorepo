@@ -11,6 +11,7 @@ image = (
     modal.Image.debian_slim(python_version="3.10")
     .apt_install("ghostscript")
     .pip_install("fastapi[standard]", "ghostscript==0.7", "reportlab==4.3.1", "python-multipart==0.0.20")
+    .add_local_python_source("pdf_service")
 )
 app = modal.App("pdf-api")
 fastapi_app = FastAPI()
