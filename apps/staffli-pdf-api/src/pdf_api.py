@@ -2,16 +2,20 @@ import os
 import shutil
 
 import modal
+from fastapi import FastAPI, File, UploadFile, Form
 from fastapi.responses import FileResponse
-from fastapi import File, UploadFile, Form
 
 from pdf_service import generate_cover_pdf, convert_to_pdfx4_rgb
 
-image = modal.Image.debian_slim(python_version="3.10").apt_install("ghostscript").pip_install("fastapi[standard]", "ghostscript==0.7", "reportlab==4.3.1", "python-multipart==0.0.20")
-app = modal.App("pdf-api", image=image)
+image = (
+    modal.Image.debian_slim(python_version="3.10")
+    .apt_install("ghostscript")
+    .pip_install("fastapi[standard]", "ghostscript==0.7", "reportlab==4.3.1", "python-multipart==0.0.20")
+)
+app = modal.App("pdf-api")
+fastapi_app = FastAPI()
 
-@app.function()
-@modal.fastapi_endpoint(method="GET")
+@fastapi_app.get("/")
 async def root():
     """
     Root endpoint for health check or testing.
@@ -21,8 +25,7 @@ async def root():
     """
     return {"message": "Hello World"}
 
-@app.function(volumes={"/assets": modal.Volume.from_name("pdf-api")})
-@modal.fastapi_endpoint(method="POST")
+@fastapi_app.post("/")
 def cover_pdf(
     front_cover_image: UploadFile = File(...),
     back_cover_image: UploadFile = File(...),
@@ -78,3 +81,9 @@ def cover_pdf(
         media_type="application/pdf",
         filename="cover.pdf"
     )
+
+
+@app.function(image=image, volumes={"/assets": modal.Volume.from_name("pdf-api")})
+@modal.asgi_app()
+def pdf_api():
+    return fastapi_app
