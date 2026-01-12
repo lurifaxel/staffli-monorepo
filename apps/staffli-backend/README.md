@@ -63,6 +63,12 @@ npx drizzle-kit generate
 npx drizzle-kit migrate
 ```
 
+## Non-prod environment
+
+There is a non-prod environment that auto-deploys on Cloudflare when changes land on `main`.
+Database migrations for non-prod are controlled by environment variables in that environment.
+If you need a migration to run there, ensure the relevant env vars are set in your local environment and run commands locally.
+
 ## Stripe
 Follow the guide here
 Install and login to Stripe via the CLI
