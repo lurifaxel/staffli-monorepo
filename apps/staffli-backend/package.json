@@ -1,7 +1,7 @@
 {
   "name": "@staffli/staffli-backend",
   "scripts": {
-    "dev": "concurrently -k -n wrangler,trigger,stripe -c green,blue,magenta \"wrangler dev --env local\" \"npx trigger.dev@latest dev\" \"stripe listen --forward-to http://localhost:8787/webhooks/stripe\"",
+    "dev": "concurrently -k -n wrangler,trigger,stripe -c green,blue,magenta \"wrangler dev --env local\" \"npx trigger.dev@3 dev\" \"stripe listen --forward-to http://localhost:8787/webhooks/stripe\"",
     "dev-stripe": "stripe listen --forward-to http://localhost:8787/webhooks/stripe",
     "dev-wrangler": "wrangler dev --env local",
     "dev-trigger": "npx trigger.dev@latest dev",
