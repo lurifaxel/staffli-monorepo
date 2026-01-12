@@ -7,6 +7,7 @@ import * as shippingAddressSchema from "./schema/shipping_address"
 import * as paymentSchema from "./schema/payment"
 import * as preferences from "./schema/preferences"
 import * as previews from "./schema/previews"
+import * as b2b from "./schema/b2b"
 
 const schema = {
   ...ordersSchema,
@@ -17,6 +18,7 @@ const schema = {
   ...paymentSchema,
   ...preferences,
   ...previews,
+  ...b2b,
 }
 
 export const database = (databaseUrl: string) =>

@@ -11,6 +11,7 @@ import {
 } from "@staffli/ui/components/tabs"
 import OrdersAdminPage from "./orders-admin/orders-admin-page.tsx"
 import PreviewsPage from "./previews/previews-page.tsx"
+import B2BAdminPage from "./b2b-admin/b2b-admin-page.tsx"
 
 function Page(props: WithAuthInfoProps) {
   const { isLoggedIn } = props
@@ -21,12 +22,16 @@ function Page(props: WithAuthInfoProps) {
 
   return (
     <div className="mx-auto px-6 py-6">
-      <Tabs defaultValue="orders">
+      <Tabs defaultValue="b2b">
         <TabsList className="mb-4">
+          <TabsTrigger value="b2b">B2B Sales</TabsTrigger>
           <TabsTrigger value="orders">Orders</TabsTrigger>
           <TabsTrigger value="previews">Previews</TabsTrigger>
         </TabsList>
 
+        <TabsContent value="b2b">
+          <B2BAdminPage />
+        </TabsContent>
         <TabsContent value="orders">
           <OrdersAdminPage />
         </TabsContent>
