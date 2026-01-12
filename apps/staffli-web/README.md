@@ -8,6 +8,8 @@ VITE_STRIPE_PUBLISHABLE_KEY=pk_test_<FOO>
 
 VITE_AUTH_URL=https://<SOME_NUMBER>.propelauthtest.com
 
+VITE_BASE_API_URL=http://localhost:8787
+
 ```
 
 # Routing
@@ -18,6 +20,17 @@ To regenerate the route tree run
 ```bash
 npx @tanstack/router-cli generate
 ```
+
+# Admin
+## Access
+- Start the backend and web apps, then visit `http://localhost:5173/admin`.
+- You must log in via PropelAuth (`VITE_AUTH_URL`). If you are not in the workspace, ask for access.
+- The admin UI calls the backend via `VITE_BASE_API_URL` (local: `http://localhost:8787`).
+
+## What you can do
+- **B2B Sales**: run AI lead searches, update lead status, draft One.com outreach, create book projects, and generate/edit/select/upload images per slot.
+- **Orders**: browse unfulfilled orders and click `Details` to inspect line items, payment, and shipping info.
+- **Previews**: review customer previews; scroll to auto-load more or use `Load Newer`.
 
 # Facebook ads
 
