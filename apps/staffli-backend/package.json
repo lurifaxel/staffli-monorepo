@@ -1,7 +1,7 @@
 {
   "name": "@staffli/staffli-backend",
   "scripts": {
-    "dev": "concurrently -k -n wrangler,trigger,stripe -c green,blue,magenta \"wrangler dev --env local\" \"npx trigger.dev@latest dev\" \"stripe listen --forward-to http://localhost:8787/webhooks/stripe\"",
+    "dev": "concurrently -k -n wrangler,trigger,stripe -c green,blue,magenta \"wrangler dev --env local\" \"npx trigger.dev@3 dev\" \"stripe listen --forward-to http://localhost:8787/webhooks/stripe\"",
     "dev-stripe": "stripe listen --forward-to http://localhost:8787/webhooks/stripe",
     "dev-wrangler": "wrangler dev --env local",
     "dev-trigger": "npx trigger.dev@latest dev",
@@ -28,7 +28,9 @@
     "drizzle-zod": "0.7.1",
     "hono": "^4.7.2",
     "import-in-the-middle": "1.11.0",
+    "imapflow": "^1.0.166",
     "next": "15.5.7",
+    "nodemailer": "^6.9.15",
     "pdf-lib": "^1.17.1",
     "resend": "4.1.2",
     "stoker": "^1.4.2",

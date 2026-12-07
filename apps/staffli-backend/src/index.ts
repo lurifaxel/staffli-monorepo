@@ -11,6 +11,7 @@ import status from "./routes/status"
 import stripeWebhook from "./routes/stripe-webhook"
 import payments from "./routes/payments"
 import contact_emails from "./routes/contact-emails"
+import b2b from "./routes/b2b"
 
 const MAIN_DOMAIN = "staffli.se"
 const isProduction = (env: Environment) => {
@@ -51,6 +52,7 @@ const app = new Hono()
   .route("/webhooks/stripe", stripeWebhook)
   .route("/payments", payments)
   .route("/contact_emails", contact_emails)
+  .route("/b2b", b2b)
   .onError(onError)
 
 export default app
