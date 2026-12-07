@@ -1,39 +1,23 @@
 # The staffli monorepo
 
-A monorepo setup using pnpm workspaces with a Hono API and React / vite client deployed to Vercel
+Staffli Monorepo contains the web client and backend services for Staffli's coloring-book
+workflow. It brings the applications and shared TypeScript packages into one pnpm workspace.
 
-Features:
+## How it works
 
-- Shared Shadcn components
-- Shared Zod validators with drizzle-zod
-- Shared eslint config
-- Shared tsconfig
+The React and Vite client calls the Hono API for backend operations. The API uses Drizzle for
+database access, Zod schemas for validation, and background tasks for work such as image and
+PDF generation and order processing. Shared packages provide UI components, common types and
+validators, and TypeScript and ESLint configuration. A Python PDF API is also included.
 
-Tech Stack:
+## Project layout
 
-- staffli-backend
-    - hono
-    - drizzle
-    - drizzle-zod
-- staffli-web
-    - react
-    - vite
-    - react-hook-form
-    - tanstack router
-- dev tooling
-    - typescript
-    - eslint with `@antfu/eslint-config`
+- `apps/staffli-web/`: React client built with Vite and TanStack Router.
+- `apps/staffli-backend/`: Hono API, Drizzle database access, and background tasks.
+- `apps/staffli-pdf-api/`: Python service for PDF operations.
+- `packages/`: shared UI, validation, and development configuration.
 
-Tour:
-
-- Base [tsconfig.json](./tsconfig.json) with default settings lives in the root
-- Shared packages live in [/packages] directory
-    - Base [eslint.config.js](./packages/eslint-config/eslint.config.js) with default settings
-- Applications live in [/apps] directory
-    - Use any cli to create new apps in here
-    - If cloning a git repo in here be sure to delete the `.git` folder so it is not treated as a submodule
-
-> All pnpm commands are run from the root of the repo.
+All pnpm commands run from the repository root.
 
 ## Local Setup
 
@@ -52,8 +36,6 @@ pnpm run dev
 Visit [http://localhost:5173](http://localhost:5173)
 
 All requests to `/api` will be proxied to the hono server running on [http://localhost:3000](http://localhost:3000)
-
-## Production Setup
 
 ## Tasks
 
@@ -74,3 +56,7 @@ pnpm run test
 ```sh
 pnpm run build
 ```
+
+## Copyright and use
+
+Copyright © 2026 Axel Norell. All rights reserved. This repository is shared publicly for viewing and evaluation. No permission is granted to use, copy, modify, distribute, or create derivative works from its contents.
